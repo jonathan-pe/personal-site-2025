@@ -45,12 +45,6 @@ const statusConfig = {
   concept: { label: 'Concept', icon: Lightbulb, color: 'text-purple-600 bg-purple-100 dark:bg-purple-900/20' },
 }
 
-const complexityConfig = {
-  beginner: { label: 'Beginner', color: 'text-green-600 bg-green-100 dark:bg-green-900/20' },
-  intermediate: { label: 'Intermediate', color: 'text-yellow-600 bg-yellow-100 dark:bg-yellow-900/20' },
-  advanced: { label: 'Advanced', color: 'text-red-600 bg-red-100 dark:bg-red-900/20' },
-}
-
 function RouteComponent() {
   const { project } = Route.useLoaderData()
 
@@ -139,14 +133,6 @@ function RouteComponent() {
                   >
                     <StatusIcon className='w-4 h-4' />
                     {statusConfig[project.status].label}
-                  </div>
-                  <div
-                    className={cn(
-                      'px-3 py-1 rounded-full text-sm font-medium',
-                      complexityConfig[project.complexity].color
-                    )}
-                  >
-                    {complexityConfig[project.complexity].label}
                   </div>
                   <div className='flex items-center gap-1 text-sm text-muted-foreground'>
                     <Users className='w-4 h-4' />

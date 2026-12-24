@@ -2,14 +2,9 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useCallback, useMemo, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import {
-  Calendar,
-  Clock,
   ChevronDown,
   ChevronUp,
   TrendingUp,
-  BarChart3,
-  Users,
-  Star,
   Building2,
   Code2,
   Download,
@@ -24,7 +19,6 @@ import resumePDF from "@/data/Jonathan Pe's Resume.pdf"
 const ResumePage = () => {
   const [selectedJob, setSelectedJob] = useState<string | null>(null)
   const [expandedJob, setExpandedJob] = useState<string | null>(null)
-  const [showCareerDetails, setShowCareerDetails] = useState<boolean>(false)
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -74,7 +68,7 @@ const ResumePage = () => {
     setSelectedJob((prev) => (prev === jobId ? null : jobId))
   }, [])
 
-  const { totalExperience, allTechnologies, totalAccomplishments } = useMemo(() => {
+  const { totalExperience, allTechnologies } = useMemo(() => {
     const firstJob = RESUME[RESUME.length - 1]
 
     const parseJobDate = (dateString: string): Date => {
@@ -102,7 +96,6 @@ const ResumePage = () => {
     return {
       totalExperience: Math.floor(diffInYears),
       allTechnologies: Array.from(new Set(RESUME.flatMap((job) => job.techUsed))),
-      totalAccomplishments: RESUME.reduce((total, job) => total + job.accomplishments.length, 0),
     }
   }, [])
 
@@ -112,32 +105,14 @@ const ResumePage = () => {
         label: 'Years Experience',
         value: `${totalExperience}+`,
         icon: TrendingUp,
-        change: 'Full-Stack Contributor',
-        trend: 'up',
       },
       {
         label: 'Companies',
         value: RESUME.length.toString(),
         icon: Building2,
-        change: 'Cross-Industry',
-        trend: 'up',
-      },
-      {
-        label: 'Technologies',
-        value: allTechnologies.length.toString(),
-        icon: Code2,
-        change: 'Avid Learner',
-        trend: 'up',
-      },
-      {
-        label: 'Key Achievements',
-        value: totalAccomplishments.toString(),
-        icon: Star,
-        change: 'Impact Driver',
-        trend: 'up',
       },
     ],
-    [allTechnologies.length, totalAccomplishments, totalExperience],
+    [totalExperience],
   )
 
   return (
@@ -147,8 +122,8 @@ const ResumePage = () => {
         <motion.div className='mb-8' variants={timelineItemVariants}>
           <div className='flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6'>
             <div>
-              <h1 className='text-2xl md:text-3xl font-bold mb-2'>Career Analytics Dashboard</h1>
-              <p className='text-muted-foreground'>Real-time insights into professional growth and experience</p>
+              <h1 className='text-2xl md:text-3xl font-bold mb-2'>Resume</h1>
+              <p className='text-muted-foreground'>Where I've worked and what I built there</p>
             </div>
             <div className='flex flex-col sm:flex-row items-start sm:items-center gap-4'>
               <Button
@@ -166,15 +141,11 @@ const ResumePage = () => {
                 <Download className='w-4 h-4' />
                 <span>Download Resume</span>
               </Button>
-              <div className='flex items-center gap-2 text-sm text-muted-foreground'>
-                <div className='w-2 h-2 bg-primary rounded-full animate-pulse' />
-                <span>Live Data</span>
-              </div>
             </div>
           </div>
 
           {/* KPI Cards */}
-          <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6'>
+          <div className='grid grid-cols-1 md:grid-cols-2 gap-4 mb-6'>
             {dashboardMetrics.map((metric, index) => (
               <motion.div
                 key={metric.label}
@@ -187,172 +158,13 @@ const ResumePage = () => {
                   <div className='p-2 bg-primary/10 rounded-lg'>
                     <metric.icon className='w-4 h-4 text-primary' />
                   </div>
-                  <span
-                    className={`text-xs px-2 py-1 rounded-full ${
-                      metric.trend === 'up' ? 'bg-accent/10 text-accent' : 'bg-muted text-muted-foreground'
-                    }`}
-                  >
-                    {metric.change}
-                  </span>
                 </div>
                 <div className='text-2xl font-bold mb-1'>{metric.value}</div>
                 <div className='text-sm text-muted-foreground'>{metric.label}</div>
               </motion.div>
             ))}
           </div>
-
-          {/* Career Details Toggle */}
-          <div className='flex items-center justify-center mb-8'>
-            <Button
-              variant='outline'
-              onClick={() => setShowCareerDetails(!showCareerDetails)}
-              className='flex items-center gap-2 hover:bg-primary/5'
-            >
-              <BarChart3 className='w-4 h-4' />
-              <span>{showCareerDetails ? 'Hide' : 'View'} Career Progression Details</span>
-              {showCareerDetails ? <ChevronUp className='w-4 h-4' /> : <ChevronDown className='w-4 h-4' />}
-            </Button>
-          </div>
         </motion.div>
-
-        {/* Expandable Career Progress Overview */}
-        <AnimatePresence>
-          {showCareerDetails && (
-            <motion.div
-              className='bg-card rounded-lg p-6 border shadow-sm mb-8'
-              variants={detailsVariants}
-              initial='hidden'
-              animate='visible'
-              exit='exit'
-            >
-              <div className='flex items-center justify-between mb-4'>
-                <h2 className='text-xl font-semibold'>Career Progression Details</h2>
-                <div className='flex items-center gap-2'>
-                  <BarChart3 className='w-4 h-4 text-muted-foreground' />
-                  <span className='text-sm text-muted-foreground'>Growth Analytics</span>
-                </div>
-              </div>
-
-              <div className='grid md:grid-cols-3 gap-6 mb-6'>
-                {/* Career Timeline Stats */}
-                <div className='space-y-3'>
-                  <h3 className='text-sm font-semibold text-muted-foreground uppercase tracking-wide'>
-                    Experience Overview
-                  </h3>
-                  <div className='space-y-2'>
-                    <div className='flex items-center justify-between'>
-                      <div className='flex items-center gap-2'>
-                        <Calendar className='w-4 h-4 text-primary' />
-                        <span className='text-sm'>Total Positions</span>
-                      </div>
-                      <span className='font-semibold'>{RESUME.length}</span>
-                    </div>
-                    <div className='flex items-center justify-between'>
-                      <div className='flex items-center gap-2'>
-                        <Clock className='w-4 h-4 text-primary' />
-                        <span className='text-sm'>Years Active</span>
-                      </div>
-                      <span className='font-semibold'>{totalExperience}+</span>
-                    </div>
-                    <div className='flex items-center justify-between'>
-                      <div className='flex items-center gap-2'>
-                        <Users className='w-4 h-4 text-primary' />
-                        <span className='text-sm'>Current Level</span>
-                      </div>
-                      <span className='font-semibold'>Senior</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Career Growth Metrics */}
-                <div className='space-y-3'>
-                  <h3 className='text-sm font-semibold text-muted-foreground uppercase tracking-wide'>
-                    Growth Trajectory
-                  </h3>
-                  <div className='space-y-2'>
-                    <div className='flex items-center justify-between'>
-                      <span className='text-sm'>Role Evolution</span>
-                      <div className='flex items-center gap-1'>
-                        <TrendingUp className='w-3 h-3 text-accent' />
-                        <span className='font-semibold text-accent'>Upward</span>
-                      </div>
-                    </div>
-                    <div className='flex items-center justify-between'>
-                      <span className='text-sm'>Skill Expansion</span>
-                      <div className='flex items-center gap-1'>
-                        <Code2 className='w-3 h-3 text-accent' />
-                        <span className='font-semibold text-accent'>{allTechnologies.length} Tech</span>
-                      </div>
-                    </div>
-                    <div className='flex items-center justify-between'>
-                      <span className='text-sm'>Industry Impact</span>
-                      <div className='flex items-center gap-1'>
-                        <Star className='w-3 h-3 text-accent' />
-                        <span className='font-semibold text-accent'>High</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Career Highlights */}
-                <div className='space-y-3'>
-                  <h3 className='text-sm font-semibold text-muted-foreground uppercase tracking-wide'>
-                    Key Highlights
-                  </h3>
-                  <div className='space-y-2 text-sm'>
-                    <div className='flex items-start gap-2'>
-                      <div className='w-1 h-1 bg-primary rounded-full mt-2 flex-shrink-0' />
-                      <span>Cross-functional leadership in agile environments</span>
-                    </div>
-                    <div className='flex items-start gap-2'>
-                      <div className='w-1 h-1 bg-primary rounded-full mt-2 flex-shrink-0' />
-                      <span>Full-stack expertise across modern tech stacks</span>
-                    </div>
-                    <div className='flex items-start gap-2'>
-                      <div className='w-1 h-1 bg-primary rounded-full mt-2 flex-shrink-0' />
-                      <span>Proven track record of delivering business value</span>
-                    </div>
-                    <div className='flex items-start gap-2'>
-                      <div className='w-1 h-1 bg-primary rounded-full mt-2 flex-shrink-0' />
-                      <span>Strategic thinking with hands-on execution</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Progress Bar Visualization */}
-              <div className='space-y-3'>
-                <h3 className='text-sm font-semibold text-muted-foreground uppercase tracking-wide'>
-                  Career Progression
-                </h3>
-                <div className='relative'>
-                  <div className='flex justify-between text-xs text-muted-foreground mb-2'>
-                    <span>Junior</span>
-                    <span>Mid-Level</span>
-                    <span>Senior</span>
-                    <span>Lead/Principal</span>
-                  </div>
-                  <div className='w-full bg-muted rounded-full h-3 relative overflow-hidden'>
-                    <motion.div
-                      className='bg-gradient-to-r from-primary/60 via-primary to-accent h-3 rounded-full relative'
-                      initial={{ width: 0 }}
-                      animate={{ width: '85%' }}
-                      transition={{ delay: 0.5, duration: 1.2, ease: 'easeOut' }}
-                    >
-                      <div className='absolute inset-0 bg-gradient-to-r from-transparent via-background/20 to-transparent animate-pulse' />
-                    </motion.div>
-                  </div>
-                  <div className='flex justify-between text-xs text-muted-foreground mt-1'>
-                    <span>0-2y</span>
-                    <span>2-5y</span>
-                    <span>5-8y</span>
-                    <span>8y+</span>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
 
         {/* Timeline */}
         <div className='relative bg-card rounded-lg p-6 border shadow-sm mb-8'>
@@ -402,7 +214,10 @@ const ResumePage = () => {
                             {job.companyName}
                           </h4>
                         </Link>
-                        <p className='text-sm text-muted-foreground'>{job.role}</p>
+                        <p className='text-sm text-muted-foreground'>
+                          {job.role}
+                          {job.employmentType && ` (${job.employmentType})`}
+                        </p>
                       </div>
                     </div>
                     <div className='flex items-center gap-3'>
@@ -455,7 +270,7 @@ const ResumePage = () => {
                               <div className='text-center'>
                                 <h5 className='font-semibold mb-2 text-sm'>Want to learn more?</h5>
                                 <p className='text-xs text-muted-foreground mb-4'>
-                                  View detailed insights, technology breakdown, and impact analysis
+                                  See the full role, including the tech stack
                                 </p>
                               </div>
                               <Link to='/resume/$company' params={{ company: job.id }}>
@@ -476,8 +291,8 @@ const ResumePage = () => {
           </div>
         </div>
 
-        {/* Analytics Summary */}
-        <div className='grid md:grid-cols-2 gap-6'>
+        {/* Technology Summary */}
+        <div>
           {/* Technology Distribution */}
           <motion.div className='bg-card rounded-lg p-6 border shadow-sm' variants={timelineItemVariants}>
             <div className='flex items-center justify-between mb-4'>
@@ -514,40 +329,6 @@ const ResumePage = () => {
                   )
                 })}
               <div className='pt-2 text-xs text-muted-foreground'>Showing top technologies by usage frequency</div>
-            </div>
-          </motion.div>
-
-          {/* Performance Metrics */}
-          <motion.div className='bg-card rounded-lg p-6 border shadow-sm' variants={timelineItemVariants}>
-            <div className='flex items-center justify-between mb-4'>
-              <h3 className='text-lg font-semibold'>Impact Metrics</h3>
-              <BarChart3 className='w-5 h-5 text-muted-foreground' />
-            </div>
-            <div className='space-y-4'>
-              <div className='flex items-center justify-between p-3 bg-primary/5 rounded-lg'>
-                <div className='flex items-center gap-3'>
-                  <TrendingUp className='w-4 h-4 text-primary' />
-                  <span className='font-medium'>Career Progression</span>
-                </div>
-                <span className='text-primary font-semibold'>Upward</span>
-              </div>
-              <div className='flex items-center justify-between p-3 bg-muted/50 rounded-lg'>
-                <div className='flex items-center gap-3'>
-                  <Building2 className='w-4 h-4 text-muted-foreground' />
-                  <span className='font-medium'>Company Tier</span>
-                </div>
-                <span className='font-semibold'>Top-tier</span>
-              </div>
-              <div className='flex items-center justify-between p-3 bg-muted/50 rounded-lg'>
-                <div className='flex items-center gap-3'>
-                  <Star className='w-4 h-4 text-muted-foreground' />
-                  <span className='font-medium'>Avg. Achievements</span>
-                </div>
-                <span className='font-semibold'>{Math.round(totalAccomplishments / RESUME.length)}/role</span>
-              </div>
-              <div className='pt-2 text-xs text-muted-foreground mt-auto'>
-                Based on role complexity and company standards
-              </div>
             </div>
           </motion.div>
         </div>

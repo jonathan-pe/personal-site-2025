@@ -1,5 +1,6 @@
 import HomePage from '@/components/home/HomePage'
 import { SEOHead } from '@/components/SEOHead'
+import { DEFAULT_SEO } from '@/lib/seo'
 import { createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/')({
@@ -11,12 +12,13 @@ function Index() {
     <>
       <SEOHead
         title='Jonathan Pe - Senior Frontend Software Engineer'
-        description='Senior Frontend Software Engineer with deep experience building modern, performant web applications using React and TypeScript. Currently at Meta, previously at Apple.'
+        description={DEFAULT_SEO.description}
         keywords={[
           'frontend engineer',
           'react developer',
           'typescript',
           'software engineer',
+          'epic games',
           'meta',
           'apple',
           'web development',

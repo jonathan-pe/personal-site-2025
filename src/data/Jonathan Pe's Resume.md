@@ -3,7 +3,7 @@
 [**jonathanqpe@gmail.com**](mailto:jonathanqpe@gmail.com) **| [linkedin.com/in/jonathanqpe](https://linkedin.com/in/jonathanqpe) | [jonathanpe.com](https://jonathanpe.com) | [github.com/jonathan-pe](https://github.com/jonathan-pe)**  
 **Summary**
 
-Senior Frontend Software Engineer with deep experience building modern, performant web applications using React and TypeScript. Demonstrated leadership through architecting scalable UIs, mentoring engineers, and driving code quality at companies like Meta and Apple. Especially strong in designing data-rich, reusable component systems and optimizing frontend performance for complex user interfaces.
+Senior Frontend Software Engineer with deep experience building modern, performant web applications using React and TypeScript. Demonstrated leadership through architecting scalable UIs, mentoring engineers, and driving code quality at companies like Meta and Apple. Especially strong in designing data-rich, reusable component systems and optimizing frontend performance for complex user interfaces. Excited and motivated to learn about and utilize agentic development
 
 ## Skills
 
@@ -16,16 +16,16 @@ Senior Frontend Software Engineer with deep experience building modern, performa
 ## Work Experience
 
 **Epic Games** Fremont, CA  
-Web Engineer (Contract) Sep 2025 \- Present
+Senior Web Engineer (Contract) Sep 2025 \- Present
 
-- Led React development for the Epic Game Store & Self-Publishing Tool, collaborating with Product/Design to build features serving millions of users
-- Developed Node.js REST and GraphQL middleware integrating client applications with Epic's backend services
-- Designed and built a reusable component library for Epic's SPT, eliminating duplicated code and establishing a consistent design system across the product
-- Authored and maintained unit tests in Jest, improving release confidence and reducing regression incidents
-- Pioneered AI-assisted development practices and tooling standards, measurably accelerating feature delivery and code quality
+- Built a greenfield React/TypeScript content tool for 20+ Store operators, enabling \~1,200 products to move off a legacy CMS
+- Designed publish workflows that never lose or duplicate data: conflict checks, diff review, and full audit logs
+- Fixed slow loads on the largest catalogs (e.g., Fortnite) by adding server-side pagination and replacing full-catalog fetches with single-record lookups
+- Turned operator requests into lean specs and small, stacked PRs, shipping 85+ PRs in 6 months with Vitest coverage
+- Established AI workflows/standards for the team, accelerating Engineering production through agentic development
 
 **Meta** Fremont, CA  
-Frontend Software Engineer (Contract) July 2024 \- Sep 2025
+Senior Frontend Software Engineer (Contract) July 2024 \- Sep 2025
 
 - Led React development for internal Infrastructure & Data Center tools, establishing best practices through PR reviews, documentation, and mentoring backend-heavy teammates
 - Spearheaded development of a scalable data visualization dashboard, delivering clean frontend architecture while partnering with TPMs and backend teams to define data contracts
@@ -34,7 +34,7 @@ Frontend Software Engineer (Contract) July 2024 \- Sep 2025
 - Wrote and maintained end-to-end tests with Jest to ensure application reliability and feature coverage
 
 **Apple** Santa Clara, CA  
-Frontend Software Engineer (Contract) Feb 2023 \- Feb 2024
+Senior Frontend Software Engineer (Contract) Feb 2023 \- Feb 2024
 
 - Spearheaded React development for Apple’s internal ML tooling, including building performant interfaces for rendering large-scale logs (\~100K+ lines), reducing render time from seconds to milliseconds via virtualization
 - Implemented interactive data visualizations for ML logs and system outputs, building scalable React components that handled large datasets with performant rendering, filtering, and context-driven UI features

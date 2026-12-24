@@ -4,7 +4,6 @@ import { motion, AnimatePresence } from 'framer-motion'
 import {
   Calendar,
   Clock,
-  Star,
   ArrowLeft,
   ChevronDown,
   ChevronUp,
@@ -12,18 +11,15 @@ import {
   Zap,
   BarChart3,
   GitBranch,
-  Award,
   Code2,
-  TrendingUp,
 } from 'lucide-react'
 
 import { RESUME } from '@/data/resume'
 import { Button } from '@/components/ui/button'
 import { SEOHead } from '@/components/SEOHead'
 import TechBadge from '@/components/TechBadge'
-import { getTechFocus, getTechCategory, calculateStackComplexity } from '@/data/techCategories'
-import { categorizeAccomplishments, getAccomplishmentStats } from '@/data/accomplishmentCategories'
-import { analyzeRole } from '@/data/roleAnalysis'
+import { getTechFocus, getTechCategory } from '@/data/techCategories'
+import { categorizeAccomplishments } from '@/data/accomplishmentCategories'
 import { useIsMobile } from '@/hooks/useMobile'
 
 export const Route = createFileRoute('/resume/$company')({
@@ -80,7 +76,7 @@ const calculateDuration = (start: string, end: string) => {
 
 function RouteComponent() {
   const { job } = Route.useLoaderData()
-  const [expandedSections, setExpandedSections] = useState<Set<string>>(new Set(['overview']))
+  const [expandedSections, setExpandedSections] = useState<Set<string>>(new Set(['accomplishments']))
   const [isScrolled, setIsScrolled] = useState(false)
   const isMobile = useIsMobile()
 
@@ -118,15 +114,9 @@ function RouteComponent() {
   const duration = useMemo(() => calculateDuration(job.startDate, job.endDate), [job.endDate, job.startDate])
 
   const techFocus = useMemo(() => getTechFocus(job.techUsed), [job.techUsed])
-  const roleContext = useMemo(() => analyzeRole(job), [job])
-  const stackComplexity = useMemo(() => calculateStackComplexity(job.techUsed), [job.techUsed])
   const categorizedAccomplishments = useMemo(
     () => categorizeAccomplishments(job.accomplishments),
     [job.accomplishments],
-  )
-  const accomplishmentStats = useMemo(
-    () => getAccomplishmentStats(categorizedAccomplishments),
-    [categorizedAccomplishments],
   )
 
   const toggleSection = useCallback((section: string) => {
@@ -260,7 +250,10 @@ function RouteComponent() {
               <div className='flex-1 space-y-2 md:space-y-3 min-w-0'>
                 <div>
                   <h1 className='text-2xl md:text-4xl font-bold tracking-tight leading-tight'>{job.companyName}</h1>
-                  <p className='text-lg md:text-xl text-muted-foreground font-medium leading-tight'>{job.role}</p>
+                  <p className='text-lg md:text-xl text-muted-foreground font-medium leading-tight'>
+                    {job.role}
+                    {job.employmentType && ` (${job.employmentType})`}
+                  </p>
                 </div>
 
                 <div className='flex flex-col sm:flex-row sm:items-center gap-3 md:gap-6 text-xs md:text-sm'>
@@ -334,111 +327,6 @@ function RouteComponent() {
         {/* Main Content - Constrained width */}
         <div className='max-w-7xl mx-auto'>
           <div className='p-4 md:p-6 space-y-6 md:space-y-8'>
-            {/* Role Overview Section */}
-            <motion.div className='bg-card rounded-lg border shadow-sm overflow-hidden' variants={itemVariants}>
-              <button
-                onClick={() => toggleSection('overview')}
-                className='w-full p-4 md:p-6 flex items-center justify-between hover:bg-muted/50 transition-colors'
-              >
-                <div className='flex items-center gap-3'>
-                  <div className='p-2 bg-primary/10 rounded-lg'>
-                    <Star className='w-4 h-4 md:w-5 md:h-5 text-primary' />
-                  </div>
-                  <div className='text-left'>
-                    <h2 className='text-lg md:text-xl font-semibold'>Role Overview</h2>
-                    <p className='text-xs md:text-sm text-muted-foreground'>Impact highlights and key metrics</p>
-                  </div>
-                </div>
-                {expandedSections.has('overview') ? (
-                  <ChevronUp className='w-4 h-4 md:w-5 md:h-5 text-muted-foreground' />
-                ) : (
-                  <ChevronDown className='w-4 h-4 md:w-5 md:h-5 text-muted-foreground' />
-                )}
-              </button>
-
-              <AnimatePresence>
-                {expandedSections.has('overview') && (
-                  <motion.div
-                    variants={sectionVariants}
-                    initial='hidden'
-                    animate='visible'
-                    exit='exit'
-                    className='overflow-hidden'
-                  >
-                    <div className='px-4 md:px-6 pb-4 md:pb-6 border-t bg-muted/20'>
-                      <div className='grid md:grid-cols-3 gap-4 md:gap-6 pt-4 md:pt-6'>
-                        {/* Key metrics */}
-                        <div className='space-y-4'>
-                          <h3 className='font-semibold text-sm uppercase tracking-wide text-muted-foreground'>
-                            Impact Metrics
-                          </h3>
-                          <div className='space-y-3'>
-                            <div className='flex items-center justify-between p-3 bg-background rounded-lg border'>
-                              <div className='flex items-center gap-2'>
-                                <Award className='w-4 h-4 text-primary' />
-                                <span className='text-sm'>Accomplishments</span>
-                              </div>
-                              <span className='font-bold'>{job.accomplishments.length}</span>
-                            </div>
-                            <div className='flex items-center justify-between p-3 bg-background rounded-lg border'>
-                              <div className='flex items-center gap-2'>
-                                <Code2 className='w-4 h-4 text-primary' />
-                                <span className='text-sm'>Technologies</span>
-                              </div>
-                              <span className='font-bold'>{job.techUsed.length}</span>
-                            </div>
-                            <div className='flex items-center justify-between p-3 bg-background rounded-lg border'>
-                              <div className='flex items-center gap-2'>
-                                <TrendingUp className='w-4 h-4 text-primary' />
-                                <span className='text-sm'>Impact Score</span>
-                              </div>
-                              <span className='font-bold'>{accomplishmentStats.impactPercentage}%</span>
-                            </div>
-                          </div>
-                        </div>
-
-                        {/* Technology breakdown */}
-                        <div className='space-y-4'>
-                          <h3 className='font-semibold text-sm uppercase tracking-wide text-muted-foreground'>
-                            Tech Stack
-                          </h3>
-                          <div className='flex flex-wrap gap-2'>
-                            {job.techUsed.map((tech, index) => (
-                              <motion.div
-                                key={`${tech}-${job.id}`}
-                                initial={{ opacity: 0, scale: 0.8 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                transition={{ delay: index * 0.05 }}
-                              >
-                                <TechBadge tech={tech} />
-                              </motion.div>
-                            ))}
-                          </div>
-                        </div>
-
-                        {/* Role context */}
-                        <div className='space-y-4'>
-                          <h3 className='font-semibold text-sm uppercase tracking-wide text-muted-foreground'>
-                            Career Context
-                          </h3>
-                          <div className='space-y-2 text-sm'>
-                            <div className='flex items-start gap-2'>
-                              <div className='w-1 h-1 bg-primary rounded-full mt-2 flex-shrink-0' />
-                              <span>{roleContext.description}</span>
-                            </div>
-                            <div className='flex items-start gap-2'>
-                              <div className='w-1 h-1 bg-primary rounded-full mt-2 flex-shrink-0' />
-                              <span>Top focus: {accomplishmentStats.topCategories[0]?.category || 'Development'}</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-
             {/* Detailed Accomplishments Section */}
             <motion.div className='bg-card rounded-lg border shadow-sm overflow-hidden' variants={itemVariants}>
               <button
@@ -452,7 +340,7 @@ function RouteComponent() {
                   <div className='text-left'>
                     <h2 className='text-lg md:text-xl font-semibold'>Key Accomplishments</h2>
                     <p className='text-xs md:text-sm text-muted-foreground'>
-                      Detailed breakdown of impact and achievements
+                      What I built and led in this role
                     </p>
                   </div>
                 </div>
@@ -496,17 +384,6 @@ function RouteComponent() {
                                 <div className='flex items-center gap-3 mt-2'>
                                   <span className='text-xs px-2 py-1 rounded-full bg-accent/10 text-accent'>
                                     {accomplishment.category.name}
-                                  </span>
-                                  <span
-                                    className={`text-xs px-2 py-1 rounded-full ${
-                                      accomplishment.impact === 'high'
-                                        ? 'bg-green-500/10 text-green-600'
-                                        : accomplishment.impact === 'medium'
-                                          ? 'bg-yellow-500/10 text-yellow-600'
-                                          : 'bg-muted text-muted-foreground'
-                                    }`}
-                                  >
-                                    {accomplishment.impact} impact
                                   </span>
                                 </div>
                               </div>
@@ -596,24 +473,6 @@ function RouteComponent() {
                                 <span className='font-medium text-sm'>Tech Focus</span>
                               </div>
                               <p className='text-sm text-muted-foreground'>{techFocus.description}</p>
-                            </div>
-                            <div className='p-4 bg-background rounded-lg border'>
-                              <div className='flex items-center gap-2 mb-2'>
-                                <BarChart3 className='w-4 h-4 text-primary' />
-                                <span className='font-medium text-sm'>Stack Complexity</span>
-                              </div>
-                              <div className='w-full bg-muted rounded-full h-2 mb-2'>
-                                <motion.div
-                                  className='bg-primary rounded-full h-2'
-                                  initial={{ width: 0 }}
-                                  animate={{ width: `${stackComplexity.score}%` }}
-                                  transition={{ delay: 0.5, duration: 1 }}
-                                />
-                              </div>
-                              <p className='text-xs text-muted-foreground'>
-                                {stackComplexity.level} - {stackComplexity.description} ({job.techUsed.length}{' '}
-                                technologies)
-                              </p>
                             </div>
                             <div className='p-4 bg-background rounded-lg border'>
                               <div className='flex items-center gap-2 mb-3'>

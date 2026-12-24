@@ -3,16 +3,11 @@ import { motion } from 'framer-motion'
 import { Link } from '@tanstack/react-router'
 import {
   Code2,
-  Globe,
   ExternalLink,
-  TrendingUp,
   Users,
   Github,
   Target,
   Lightbulb,
-  Star,
-  Badge,
-  Award,
 } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
@@ -84,53 +79,13 @@ function ProjectsOverviewPage() {
     .sort((a, b) => (b.category.priority || 0) - (a.category.priority || 0))
     .slice(0, 4)
 
-  // Enhanced project metrics showing growth
-  const liveProjects = PROJECTS.filter((p) => p.status === 'live')
-  const featuredProjects = PROJECTS.filter((p) => p.featured)
-  const complexityLevels = {
-    beginner: PROJECTS.filter((p) => p.complexity === 'beginner').length,
-    intermediate: PROJECTS.filter((p) => p.complexity === 'intermediate').length,
-    advanced: PROJECTS.filter((p) => p.complexity === 'advanced').length,
-  }
-
-  const metrics = [
-    {
-      label: 'Featured Projects',
-      value: featuredProjects.length.toString(),
-      icon: Star,
-      color: 'yellow',
-      subtitle: 'Showcasing best work',
-    },
-    {
-      label: 'Live Applications',
-      value: liveProjects.length.toString(),
-      icon: Globe,
-      color: 'green',
-      subtitle: 'Deployed and accessible',
-    },
-    {
-      label: 'Technologies Mastered',
-      value: allTechnologies.length.toString(),
-      icon: Code2,
-      color: 'blue',
-      subtitle: 'Across ' + Object.keys(techByCategory).length + ' categories',
-    },
-    {
-      label: 'Advanced Projects',
-      value: complexityLevels.advanced.toString(),
-      icon: Award,
-      color: 'purple',
-      subtitle: 'Complex architecture',
-    },
-  ]
-
   const projectKeywords = Array.from(new Set(PROJECTS.flatMap((p) => p.techUsed))).slice(0, 10)
 
   return (
     <>
       <SEOHead
         title='Projects Portfolio'
-        description='Explore my software engineering projects including full-stack web applications, React components, and modern development tools. Built with React, TypeScript, Next.js, and more.'
+        description='Explore my software engineering projects including full-stack web applications, React components, and modern development tools. Built with React, TypeScript, Node.js, and more.'
         keywords={['software projects', 'full stack developer', 'web applications', 'portfolio', ...projectKeywords]}
         url='/projects'
         type='website'
@@ -141,7 +96,7 @@ function ProjectsOverviewPage() {
           <motion.div className='bg-card rounded-xl p-6 shadow-lg border mb-6' variants={cardVariants}>
             <div className='flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6'>
               <div>
-                <h1 className='text-3xl font-bold mb-2'>Projects Analytics Dashboard</h1>
+                <h1 className='text-3xl font-bold mb-2'>Projects</h1>
                 <p className='text-lg text-muted-foreground max-w-2xl'>
                   A showcase of my technical journey - from concept to deployment. Each project represents my passion
                   for learning new technologies and building products that just make sense.
@@ -163,33 +118,10 @@ function ProjectsOverviewPage() {
             </div>
           </motion.div>
 
-          {/* Enhanced Metrics Grid */}
-          <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6'>
-            {metrics.map((metric) => (
-              <motion.div
-                key={metric.label}
-                className='bg-card rounded-xl p-6 shadow-lg border'
-                variants={cardVariants}
-                whileHover={{ y: -2 }}
-              >
-                <div className='flex items-center justify-between mb-3'>
-                  <div>
-                    <p className='text-sm text-muted-foreground'>{metric.label}</p>
-                    <p className='text-2xl font-bold'>{metric.value}</p>
-                    <p className='text-xs text-muted-foreground mt-1'>{metric.subtitle}</p>
-                  </div>
-                  <div className='p-3 rounded-lg bg-muted/50'>
-                    <metric.icon className='w-6 h-6 text-primary' />
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Engineering Growth Journey */}
+          {/* Learnings and Challenges */}
           <motion.div className='bg-card rounded-xl p-6 shadow-lg border mb-6' variants={cardVariants}>
-            <h2 className='text-xl font-semibold mb-4'>Engineering Growth Journey</h2>
-            <div className='grid grid-cols-1 md:grid-cols-3 gap-6'>
+            <h2 className='text-xl font-semibold mb-4'>Learnings & Challenges</h2>
+            <div className='grid grid-cols-1 md:grid-cols-2 gap-6'>
               {/* Learning Highlights */}
               <div className='space-y-4'>
                 <div className='flex items-center gap-2'>
@@ -223,52 +155,6 @@ function ProjectsOverviewPage() {
                         {challenge}
                       </div>
                     ))}
-                </div>
-              </div>
-
-              {/* Complexity Progression */}
-              <div className='space-y-4'>
-                <div className='flex items-center gap-2'>
-                  <TrendingUp className='w-5 h-5 text-primary' />
-                  <h3 className='font-medium'>Skill Progression</h3>
-                </div>
-                <div className='space-y-3'>
-                  <div className='flex items-center justify-between'>
-                    <span className='text-sm text-muted-foreground'>Beginner</span>
-                    <div className='flex items-center gap-2'>
-                      <div className='w-12 h-2 bg-muted rounded-full overflow-hidden'>
-                        <div
-                          className='h-full bg-green-500 transition-all duration-500'
-                          style={{ width: `${(complexityLevels.beginner / PROJECTS.length) * 100}%` }}
-                        />
-                      </div>
-                      <span className='text-xs font-medium'>{complexityLevels.beginner}</span>
-                    </div>
-                  </div>
-                  <div className='flex items-center justify-between'>
-                    <span className='text-sm text-muted-foreground'>Intermediate</span>
-                    <div className='flex items-center gap-2'>
-                      <div className='w-12 h-2 bg-muted rounded-full overflow-hidden'>
-                        <div
-                          className='h-full bg-yellow-500 transition-all duration-500'
-                          style={{ width: `${(complexityLevels.intermediate / PROJECTS.length) * 100}%` }}
-                        />
-                      </div>
-                      <span className='text-xs font-medium'>{complexityLevels.intermediate}</span>
-                    </div>
-                  </div>
-                  <div className='flex items-center justify-between'>
-                    <span className='text-sm text-muted-foreground'>Advanced</span>
-                    <div className='flex items-center gap-2'>
-                      <div className='w-12 h-2 bg-muted rounded-full overflow-hidden'>
-                        <div
-                          className='h-full bg-red-500 transition-all duration-500'
-                          style={{ width: `${(complexityLevels.advanced / PROJECTS.length) * 100}%` }}
-                        />
-                      </div>
-                      <span className='text-xs font-medium'>{complexityLevels.advanced}</span>
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>
@@ -349,21 +235,8 @@ function ProjectsOverviewPage() {
                         </div>
                         <p className='text-sm text-muted-foreground leading-relaxed'>{project.description}</p>
 
-                        {/* Complexity and Role */}
+                        {/* Role */}
                         <div className='flex items-center gap-4 text-xs text-muted-foreground'>
-                          <div className='flex items-center gap-1'>
-                            <Badge className='w-3 h-3' />
-                            <span
-                              className={cn(
-                                'capitalize font-medium',
-                                project.complexity === 'beginner' && 'text-green-600 dark:text-green-400',
-                                project.complexity === 'intermediate' && 'text-yellow-600 dark:text-yellow-400',
-                                project.complexity === 'advanced' && 'text-red-600 dark:text-red-400'
-                              )}
-                            >
-                              {project.complexity}
-                            </span>
-                          </div>
                           <div className='flex items-center gap-1'>
                             <Users className='w-3 h-3' />
                             <span>{project.myRole}</span>

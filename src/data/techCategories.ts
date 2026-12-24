@@ -220,6 +220,12 @@ export const TECH_METADATA: Record<string, TechMetadata> = {
     description: 'JavaScript testing framework',
     focusArea: 'testing',
   },
+  Vitest: {
+    category: TECH_CATEGORIES['Testing Framework'],
+    subcategory: 'JavaScript Testing',
+    description: 'Vite-native testing framework',
+    focusArea: 'testing',
+  },
 
   // AI/ML Frameworks
   'Vercel AI SDK': {
@@ -291,6 +297,36 @@ export const TECH_METADATA: Record<string, TechMetadata> = {
     subcategory: 'Database ORM',
     description: 'Type-safe database toolkit',
     focusArea: 'backend',
+  },
+  'TanStack Query': {
+    category: TECH_CATEGORIES['Frontend Framework'],
+    subcategory: 'Data Fetching',
+    description: 'Async state management for React',
+    focusArea: 'frontend',
+  },
+  Fastify: {
+    category: TECH_CATEGORIES['Backend Framework'],
+    subcategory: 'Web Framework',
+    description: 'Low-overhead web framework for Node.js',
+    focusArea: 'backend',
+  },
+  'Drizzle ORM': {
+    category: TECH_CATEGORIES['Backend Framework'],
+    subcategory: 'Database ORM',
+    description: 'Type-safe SQL toolkit for TypeScript',
+    focusArea: 'backend',
+  },
+  'Better Auth': {
+    category: TECH_CATEGORIES['Backend Framework'],
+    subcategory: 'Authentication',
+    description: 'Authentication framework for TypeScript',
+    focusArea: 'backend',
+  },
+  Turborepo: {
+    category: TECH_CATEGORIES['Web Technology'],
+    subcategory: 'Build Tool',
+    description: 'Build system for monorepos',
+    focusArea: 'fullstack',
   },
   'Next.js': {
     category: TECH_CATEGORIES['Frontend Framework'],
@@ -377,33 +413,4 @@ export const getTechFocus = (techUsed: string[]): TechFocus => {
 
 export const getTechCategory = (tech: string): TechCategory => {
   return TECH_METADATA[tech]?.category || TECH_CATEGORIES['Web Technology']
-}
-
-export const calculateStackComplexity = (
-  techUsed: string[]
-): {
-  score: number
-  level: 'Simple' | 'Moderate' | 'Complex' | 'Advanced'
-  description: string
-} => {
-  const score = Math.min((techUsed.length / 10) * 100, 100)
-
-  let level: 'Simple' | 'Moderate' | 'Complex' | 'Advanced'
-  let description: string
-
-  if (score < 30) {
-    level = 'Simple'
-    description = 'Focused technology stack'
-  } else if (score < 60) {
-    level = 'Moderate'
-    description = 'Well-rounded technology stack'
-  } else if (score < 80) {
-    level = 'Complex'
-    description = 'Diverse technology stack'
-  } else {
-    level = 'Advanced'
-    description = 'Comprehensive technology ecosystem'
-  }
-
-  return { score, level, description }
 }

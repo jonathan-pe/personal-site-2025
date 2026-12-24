@@ -26,7 +26,6 @@ export interface Project {
   challenges: string[]
   learnings: string[]
   tags: string[]
-  complexity: 'beginner' | 'intermediate' | 'advanced'
   teamSize: number
   myRole: string
 }
