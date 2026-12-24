@@ -1,3 +1,7 @@
+import { RESUME } from '@/data/resume'
+
+const [currentJob, previousJob] = RESUME
+
 export interface SEOProps {
   title?: string
   description?: string
@@ -15,13 +19,14 @@ export interface SEOProps {
 export const DEFAULT_SEO: Required<Omit<SEOProps, 'publishedTime' | 'modifiedTime' | 'section' | 'tags'>> = {
   title: 'Jonathan Pe - Senior Frontend Software Engineer',
   description:
-    'Senior Frontend Software Engineer with deep experience building modern, performant web applications using React and TypeScript. Currently at Meta, previously at Apple.',
+    `Senior Frontend Software Engineer with deep experience building modern, performant web applications using React and TypeScript. Currently at ${currentJob.companyName}, previously at ${previousJob.companyName}.`,
   keywords: [
     'Jonathan Pe',
     'Frontend Engineer',
     'React Developer',
     'TypeScript',
     'Software Engineer',
+    'Epic Games',
     'Meta',
     'Apple',
     'San Francisco',
@@ -68,7 +73,7 @@ export function generatePersonSchema() {
     sameAs: ['https://github.com/jonathan-pe', 'https://linkedin.com/in/jonathanqpe'],
     worksFor: {
       '@type': 'Organization',
-      name: 'Meta',
+      name: currentJob.companyName,
     },
     alumniOf: {
       '@type': 'CollegeOrUniversity',

@@ -108,7 +108,6 @@ This document outlines all the SEO improvements implemented for your personal si
 ### New Files Created:
 - `src/lib/seo.ts` - SEO utilities and configurations
 - `src/components/SEOHead.tsx` - Dynamic SEO component
-- `og-image-todo.md` - Instructions for Open Graph image
 
 ### Modified Files:
 - `index.html` - Enhanced meta tags and security headers
@@ -119,13 +118,7 @@ This document outlines all the SEO improvements implemented for your personal si
 ## 📝 Next Steps & Recommendations
 
 ### High Priority:
-1. **Create Open Graph Image** 📸
-   - Size: 1200x630 pixels
-   - Include your name and title
-   - Professional branding
-   - Save as `public/og-image.jpg`
-
-2. **Submit Sitemap to Search Engines**
+1. **Submit Sitemap to Search Engines**
    - Google Search Console
    - Bing Webmaster Tools
    - Submit: `https://www.jonathanpe.com/sitemap.xml`
