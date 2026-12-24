@@ -4,6 +4,7 @@ export interface Job {
   id: string
   companyName: string
   role: string
+  employmentType?: 'Contract'
   startDate: string
   endDate: string
   icon: Icon

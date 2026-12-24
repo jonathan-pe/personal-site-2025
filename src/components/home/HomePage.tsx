@@ -197,6 +197,7 @@ const HomePage = () => {
                 <div>
                   <p className='font-semibold'>{currentJob.companyName}</p>
                   <p className='text-sm text-muted-foreground'>
+                    {currentJob.employmentType && `${currentJob.employmentType}, `}
                     {currentJob.startDate} - {currentJob.endDate}
                   </p>
                 </div>

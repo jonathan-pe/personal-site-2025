@@ -220,6 +220,12 @@ export const TECH_METADATA: Record<string, TechMetadata> = {
     description: 'JavaScript testing framework',
     focusArea: 'testing',
   },
+  Vitest: {
+    category: TECH_CATEGORIES['Testing Framework'],
+    subcategory: 'JavaScript Testing',
+    description: 'Vite-native testing framework',
+    focusArea: 'testing',
+  },
 
   // AI/ML Frameworks
   'Vercel AI SDK': {

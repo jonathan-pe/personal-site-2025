@@ -214,7 +214,10 @@ const ResumePage = () => {
                             {job.companyName}
                           </h4>
                         </Link>
-                        <p className='text-sm text-muted-foreground'>{job.role}</p>
+                        <p className='text-sm text-muted-foreground'>
+                          {job.role}
+                          {job.employmentType && ` (${job.employmentType})`}
+                        </p>
                       </div>
                     </div>
                     <div className='flex items-center gap-3'>

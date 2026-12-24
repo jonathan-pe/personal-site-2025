@@ -250,7 +250,10 @@ function RouteComponent() {
               <div className='flex-1 space-y-2 md:space-y-3 min-w-0'>
                 <div>
                   <h1 className='text-2xl md:text-4xl font-bold tracking-tight leading-tight'>{job.companyName}</h1>
-                  <p className='text-lg md:text-xl text-muted-foreground font-medium leading-tight'>{job.role}</p>
+                  <p className='text-lg md:text-xl text-muted-foreground font-medium leading-tight'>
+                    {job.role}
+                    {job.employmentType && ` (${job.employmentType})`}
+                  </p>
                 </div>
 
                 <div className='flex flex-col sm:flex-row sm:items-center gap-3 md:gap-6 text-xs md:text-sm'>

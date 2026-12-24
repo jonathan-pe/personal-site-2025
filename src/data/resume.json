@@ -3,16 +3,17 @@
     "id": "epicGames",
     "companyName": "Epic Games",
     "role": "Senior Web Engineer",
+    "employmentType": "Contract",
     "startDate": "September 2025",
     "endDate": "Present",
     "accomplishments": [
-      "Leading React development for Epic's Self Publishing Tool, driving architectural improvements and scalable feature delivery across the web platform",
-      "Implemented a Node.js backend service to integrate with Epic's internal APIs, enabling seamless data flow and robust integration with frontend interfaces",
-      "Building reusable UI components adopted across multiple internal tools, improving consistency and responsiveness, while also reducing implementation time",
-      "Wrote and maintained unit and end-to-end tests with Jest to ensure application reliability and feature coverage",
-      "Leveraged AI tools to optimize development workflows, including code generation for boilerplate and test cases, while ensuring high code quality through thorough reviews and refactoring"
+      "Built a greenfield React/TypeScript content tool for 20+ Store operators, enabling ~1,200 products to move off a legacy CMS",
+      "Designed publish workflows that never lose or duplicate data: conflict checks, diff review, and full audit logs",
+      "Fixed slow loads on the largest catalogs (e.g., Fortnite) by adding server-side pagination and replacing full-catalog fetches with single-record lookups",
+      "Turned operator requests into lean specs and small, stacked PRs, shipping 85+ PRs in 6 months with Vitest coverage",
+      "Established AI workflows/standards for the team, accelerating Engineering production through agentic development"
     ],
-    "techUsed": ["React", "TypeScript", "Jest", "Node.js", "HTML", "CSS", "styled-components", "AI"],
+    "techUsed": ["React", "TypeScript", "Vitest", "Node.js", "HTML", "CSS", "styled-components", "AI"],
     "stackFocus": {
       "frontend": 60,
       "backend": 40
@@ -22,6 +23,7 @@
     "id": "meta",
     "companyName": "Meta",
     "role": "Senior Frontend Software Engineer",
+    "employmentType": "Contract",
     "startDate": "July 2024",
     "endDate": "September 2025",
     "accomplishments": [
@@ -41,6 +43,7 @@
     "id": "apple",
     "companyName": "Apple",
     "role": "Senior Frontend Software Engineer",
+    "employmentType": "Contract",
     "startDate": "Feb 2023",
     "endDate": "Feb 2024",
     "accomplishments": [
